@@ -24,6 +24,3 @@ $bodyAttr = $bodyAttr ?? '';
     <?php endforeach; ?>
 </head>
 <body<?= $bodyAttr !== '' ? ' ' . $bodyAttr : '' ?>>
-
-</body>
-</html>
