@@ -24,3 +24,6 @@ uploads/cv/*
 !uploads/cv/.gitkeep
 uploads/avatar/*
 !uploads/avatar/.gitkeep
+
+# Catatan rapat lokal (tidak perlu masuk GitHub)
+BRIEF-MEET-UAS.md
