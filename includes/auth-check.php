@@ -44,11 +44,11 @@ function current_user(): ?array
         return null;
     }
     return [
-        'id'           => (int) $_SESSION['user_id'],
-        'role'         => $_SESSION['role'],
+        'id' => (int) $_SESSION['user_id'],
+        'role' => $_SESSION['role'],
         'nama_lengkap' => $_SESSION['nama_lengkap'] ?? '',
-        'email'        => $_SESSION['email'] ?? '',
-        'nim'          => $_SESSION['nim'] ?? null,
+        'email' => $_SESSION['email'] ?? '',
+        'nim' => $_SESSION['nim'] ?? null,
     ];
 }
 
