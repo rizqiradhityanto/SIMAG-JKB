@@ -235,7 +235,7 @@ INSERT INTO users (id, nama_lengkap, email, password_hash, role, status_akun) VA
 -- 2. MAHASISWA_PROFILES
 INSERT INTO mahasiswa_profiles (user_id, nim, prodi, angkatan, ipk, email_alternatif, no_hp, kota_domisili, bio, keahlian, linkedin_url, portfolio_url) VALUES
 (2, '2341720001', 'D4 Teknologi Rekayasa Perangkat Lunak', 2023, 3.82, 'rizky.dev@gmail.com', '081234567890', 'Cilacap', 'Mahasiswa D4 TRPL yang fokus pada Backend PHP, MySQL, dan REST API.', 'PHP, PDO, MySQL, JavaScript, Git', 'https://linkedin.com/in/rizky-aditya-p', 'https://github.com/rizkyadityap'),
-(3, '2341720014', 'D4 Sistem Informasi Bifsnis', 2023, 3.65, 'nadia.aulia@gmail.com', '081298765432', 'Purwokerto', 'Tertarik pada analisis data bisnis dan UI/UX design.', 'SQL, Excel, Figma, Python', 'https://linkedin.com/in/nadia-aulia', 'https://github.com/nadiaaulia'),
+(3, '2341720014', 'D4 Sistem Informasi Bisnis', 2023, 3.65, 'nadia.aulia@gmail.com', '081298765432', 'Purwokerto', 'Tertarik pada analisis data bisnis dan UI/UX design.', 'SQL, Excel, Figma, Python', 'https://linkedin.com/in/nadia-aulia', 'https://github.com/nadiaaulia'),
 (4, '2341720029', 'D3 Teknik Informatika', 2024, 3.40, 'bima.sakti@gmail.com', '085612345678', 'Cilacap', 'Sedang mempelajari pengembangan web fullstack.', 'HTML, CSS, PHP, MySQL', NULL, NULL);
 
 -- 3. PERUSAHAAN (4 Aktif + 1 Menunggu)
@@ -256,18 +256,17 @@ INSERT INTO lowongan (id, kode_lowongan, perusahaan_id, judul_posisi, kategori, 
 (6, 'LWG-006', 2, 'IT Support & Jaringan Intern', 'Jaringan & Infrastruktur', 'Cilacap', 'Onsite', 'Mendukung pemeliharaan jaringan lokal dan perangkat keras kantor.', 'Pemeliharaan LAN/Wi-Fi\nTroubleshooting perangkat\nDokumentasi aset IT', 'Memahami dasar jaringan komputer dan troubleshooting.', 'Mikrotik, Networking, Troubleshooting', 'D3 Teknik Informatika', 2, 2, 2.75, '1 Okt - 31 Des 2026', '3 bulan', '2026-12-10', 'hrd@nusantaradigital.example', 'Kuota periode ini sudah terpenuhi.', 'Ditutup', '2026-11-15');
 
 -- 5. PENEMPATAN_MAGANG
--- Mahasiswa id=2 (Rizky): tanggal_selesai SUDAH LEWAT -> Form Ulasan TERBUKA otomatis
--- Mahasiswa id=3 (Nadia): tanggal_selesai MASIH BULAN DEPAN -> Form Ulasan TERKUNCI otomatis
 INSERT INTO penempatan_magang (id, user_id, perusahaan_id, posisi, lokasi_kerja, tanggal_mulai, tanggal_selesai, dosen_pembimbing, mentor_lapangan, nomor_sk, status_magang) VALUES
 (1, 2, 1, 'Backend Developer Intern', 'Bandung (Hybrid)', '2026-09-01', '2026-12-15', 'Adlan Nugroho, S.Kom., M.T.I.', 'Hendra Saputra', 'ST-JKB/MAG/IX/2026-089', 'Selesai'),
 (2, 3, 3, 'Data Analyst Intern', 'Cilacap (Hybrid)', '2026-11-15', '2027-02-28', 'Adlan Nugroho, S.Kom., M.T.I.', 'Budi Santoso', 'ST-JKB/MAG/XI/2026-104', 'Berjalan'),
-(3, 2, 2, 'Frontend Web Developer Intern', 'Cilacap (Onsite)', '2026-05-01', '2026-08-01', 'Adlan Nugroho, S.Kom., M.T.I.', 'Rani Kusuma', 'ST-JKB/MAG/V/2026-041', 'Selesai');
+(3, 2, 2, 'Frontend Web Developer Intern', 'Cilacap (Onsite)', '2026-05-01', '2026-08-01', 'Adlan Nugroho, S.Kom., M.T.I.', 'Rani Kusuma', 'ST-JKB/MAG/V/2026-041', 'Selesai'),
+(4, 3, 4, 'UI/UX Designer Intern', 'Yogyakarta (Remote)', '2026-08-01', '2026-11-30', 'Adlan Nugroho, S.Kom., M.T.I.', 'Dina Wijaya', 'ST-JKB/MAG/VIII/2026-072', 'Selesai');
 
 -- 6. ULASAN (1 Disetujui, 1 Pending untuk demo Moderasi Adit)
 -- Penempatan id=3 sengaja BELUM diulas agar Rizky bisa langsung demo "Tulis Ulasan Baru"
 INSERT INTO ulasan (id, user_id, penempatan_id, perusahaan_id, posisi, rating, rating_mentor, rating_kultur, rating_relevansi, rating_fasilitas, judul_ulasan, isi_ulasan, rekomendasi, status_moderasi, kategori_penolakan, catatan_admin, moderated_by, moderated_at) VALUES
 (1, 2, 1, 1, 'Backend Developer Intern', 5, 5, 5, 5, 4, 'Pengalaman sangat berharga di tim Backend', 'Mentor sangat suportif dan rutin melakukan code review setiap minggu. Sangat relevan dengan praktikum Pemrograman Web & Basis Data.', 1, 'Disetujui', NULL, NULL, 1, '2026-12-20 10:00:00'),
-(2, 3, 2, 3, 'Data Analyst Intern', 4, 4, 4, 5, 4, 'Belajar banyak query SQL analitik nyata', 'Lingkungan kerja ramah dan langsung memegang dataset riil perusahaan. Sangat cocok untuk mahasiswa yang ingin mendalami SQL dan visualisasi.', 1, 'Pending', NULL, NULL, NULL, NULL);
+(2, 3, 4, 4, 'UI/UX Designer Intern', 4, 4, 4, 5, 4, 'Pengalaman seru belajar design system', 'Lingkungan kerja ramah dan banyak terlibat pada wireframe serta prototype proyek klien nyata.', 1, 'Pending', NULL, NULL, NULL, NULL);
 
 -- 7. FAVORIT (Milik Mahasiswa id=2 untuk demo modul Nirvana)
 INSERT INTO favorit (user_id, lowongan_id, catatan) VALUES
