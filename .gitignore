@@ -15,3 +15,12 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Konfigurasi Database Lokal (tiap laptop berbeda)
+config/database.php
+
+# File Upload Pengguna (simpan struktur folder via .gitkeep saja)
+uploads/cv/*
+!uploads/cv/.gitkeep
+uploads/avatar/*
+!uploads/avatar/.gitkeep
